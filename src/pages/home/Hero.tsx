@@ -2,7 +2,7 @@ import { Bonfire, Kite } from '../../art/Bonfire'
 import { Embers } from '../../art/Embers'
 import { Mandala } from '../../art/Ornaments'
 import { EVENT, LINKS, MAPS_DIRECTIONS_URL, VENUE_ONE_LINE } from '../../data/event'
-import { asset } from '../../lib/paths'
+import { asset, FESTIVALS } from '../../lib/paths'
 import { EarlyBirdBadge } from '../../components/EarlyBirdBadge'
 
 const STARS = Array.from({ length: 60 }, (_, i) => {
@@ -46,7 +46,7 @@ export function Hero() {
         <path fill="#171416" d={FIELD} />
       </svg>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-6 pb-[230px] pt-24 text-center sm:pb-[270px] sm:pt-28">
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-6 pb-[230px] pt-20 text-center sm:pb-[270px] sm:pt-28">
         <picture className="rise" style={{ ['--d' as string]: '100ms' }}>
           <source srcSet={asset('images/vhpa-logo.webp')} type="image/webp" />
           <img
@@ -54,11 +54,11 @@ export function Hero() {
             alt="Vishwa Hindu Parishad America logo"
             width="84"
             height="88"
-            className="h-[60px] w-auto drop-shadow-[0_6px_24px_rgba(0,0,0,.45)] sm:h-[72px]"
+            className="h-[52px] w-auto drop-shadow-[0_6px_24px_rgba(0,0,0,.45)] sm:h-[72px]"
             fetchPriority="high"
           />
         </picture>
-        <p className="eyebrow rise mt-5 text-gold-soft" style={{ ['--d' as string]: '250ms' }}>
+        <p className="eyebrow rise mt-4 text-gold-soft sm:mt-5" style={{ ['--d' as string]: '250ms' }}>
           Vishwa Hindu Parishad America presents
         </p>
         <h1 id="hero-title" className="mt-5">
@@ -73,7 +73,7 @@ export function Hero() {
             LOHRI 2027
           </span>
         </h1>
-        <p className="rise mt-5 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg" style={{ ['--d' as string]: '850ms' }}>
+        <p className="rise mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ivory/85 sm:mt-5 sm:text-lg" style={{ ['--d' as string]: '850ms' }}>
           An enchanting evening of music, dance, food, and togetherness. Come celebrate the spirit of India's harvest festivals with our community.
         </p>
         <p
@@ -101,7 +101,7 @@ export function Hero() {
         <EarlyBirdBadge className="fade-in mt-7" />
         <div className="rise mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={{ ['--d' as string]: '1150ms' }}>
           <a href="#register" className="btn-gold w-full sm:w-auto">Reserve Your Place</a>
-          <a href="#celebration" className="btn-ghost-light w-full sm:w-auto">Discover the Celebration</a>
+          <a href={FESTIVALS} className="btn-ghost-light w-full sm:w-auto">Explore the Six Festivals</a>
         </div>
         <a
           href={LINKS.perform}
