@@ -11,7 +11,7 @@ export type Festival = {
 }
 
 // Copy approved in the project brief. Keep it concise, accurate and welcoming.
-export const FESTIVALS: Festival[] = [
+const FESTIVAL_LIST: Festival[] = [
   {
     slug: 'lohri',
     name: 'Lohri',
@@ -114,3 +114,6 @@ export const FESTIVALS: Festival[] = [
     ink: 'dark',
   },
 ]
+
+/** Shown alphabetically everywhere on the site. */
+export const FESTIVALS: Festival[] = [...FESTIVAL_LIST].sort((a, b) => a.name.localeCompare(b.name, 'en'))
