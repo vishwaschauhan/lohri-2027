@@ -1,7 +1,7 @@
 import { Bonfire, Kite } from '../../art/Bonfire'
 import { Embers } from '../../art/Embers'
 import { Mandala } from '../../art/Ornaments'
-import { EVENT } from '../../data/event'
+import { EVENT, MAPS_DIRECTIONS_URL, VENUE_ONE_LINE } from '../../data/event'
 import { asset } from '../../lib/paths'
 
 const STARS = Array.from({ length: 60 }, (_, i) => {
@@ -83,6 +83,20 @@ export function Hero() {
           <span aria-hidden="true" className="hidden text-gold sm:inline">◆</span>
           <span>5 PM ONWARDS</span>
         </p>
+        <a
+          href={MAPS_DIRECTIONS_URL}
+          target="_blank"
+          rel="noopener"
+          className="rise mt-3 block max-w-[20rem] text-sm sm:max-w-none tracking-[0.08em] text-ivory/85 underline-offset-4 transition-colors hover:text-gold-soft hover:underline sm:text-base"
+          style={{ ['--d' as string]: '1050ms' }}
+        >
+          <svg viewBox="0 0 24 24" className="mr-1.5 -mt-1 inline h-4 w-4 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          <span>{VENUE_ONE_LINE}</span>
+          <span className="sr-only">(opens directions in Google Maps)</span>
+        </a>
         <div className="rise mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={{ ['--d' as string]: '1150ms' }}>
           <a href="#register" className="btn-gold w-full sm:w-auto">Reserve Your Place</a>
           <a href="#celebration" className="btn-ghost-light w-full sm:w-auto">Discover the Celebration</a>

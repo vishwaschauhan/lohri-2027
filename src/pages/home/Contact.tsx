@@ -1,4 +1,4 @@
-import { CONTACTS, EVENT, MAPS_DIRECTIONS_URL, formatPhone } from '../../data/event'
+import { CONTACTS, formatPhone } from '../../data/event'
 import { Divider, JaaliBg } from '../../art/Ornaments'
 
 export function Contact() {
@@ -13,17 +13,9 @@ export function Contact() {
               Questions?<em className="block text-gold-gradient">Call us.</em>
             </h2>
             <Divider className="reveal mt-8 w-40 text-gold/80" />
-            <div className="reveal mt-10">
-              <p className="eyebrow text-ivory/55">Venue address</p>
-              <address className="mt-3 font-serif text-2xl not-italic leading-snug sm:text-[1.75rem]">
-                {EVENT.venue.street}
-                <br />
-                {EVENT.venue.city}, {EVENT.venue.regionName}
-              </address>
-              <a href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener" className="btn-gold mt-6">
-                Get Directions
-              </a>
-            </div>
+            <p className="reveal mt-8 max-w-sm text-lg leading-relaxed text-ivory/75">
+              Our volunteers are happy to help with registration, performances, or anything else about the evening.
+            </p>
           </div>
           <ul className="reveal grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-ivory/12 ring-1 ring-ivory/12 sm:grid-cols-2 xl:grid-cols-3" style={{ ['--d' as string]: '120ms' }}>
             {CONTACTS.map((c) => (
