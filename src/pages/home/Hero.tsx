@@ -116,7 +116,6 @@ export function Hero() {
         <EarlyBirdBadge className="fade-in mt-7" />
         <div className="rise mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={{ ['--d' as string]: '1150ms' }}>
           <a href="#register" className="btn-gold w-full sm:w-auto">Reserve Your Place</a>
-          <a href={FESTIVALS} className="btn-ghost-light w-full sm:w-auto">Explore the Six Festivals</a>
         </div>
         <a
           href={LINKS.perform}

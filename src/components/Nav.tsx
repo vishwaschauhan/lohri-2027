@@ -32,6 +32,7 @@ export function Nav({ page }: { page: Page }) {
   const registerHref = onHome ? '#register' : `${HOME}#register`
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
         scrolled || open ? 'bg-charcoal/92 shadow-[0_1px_0_rgba(201,154,66,.25)] backdrop-blur-md' : 'bg-transparent'
@@ -87,10 +88,11 @@ export function Nav({ page }: { page: Page }) {
         </button>
       </nav>
 
+    </header>
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-18 bg-charcoal px-6 pb-10 pt-6 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-18 z-50 overflow-y-auto bg-charcoal px-6 pb-10 pt-6 lg:hidden"
       >
         <ul className="flex flex-col">
           {items.map((it, i) => (
@@ -107,6 +109,6 @@ export function Nav({ page }: { page: Page }) {
           <a href={LINKS.perform} target="_blank" rel="noopener" className="btn-ghost-light w-full">Apply for Cultural Performances</a>
         </div>
       </div>
-    </header>
+    </>
   )
 }
