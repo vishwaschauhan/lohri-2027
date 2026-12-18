@@ -12,6 +12,7 @@ import { FestivalsTeaser } from './pages/home/FestivalsTeaser'
 import { Details } from './pages/home/Details'
 import { Register } from './pages/home/Register'
 import { Vhpa } from './pages/home/Vhpa'
+import { Contact } from './pages/home/Contact'
 import { FestivalsPage } from './pages/festivals/Festivals'
 
 export type PageName = 'home' | 'festivals'
@@ -30,6 +31,7 @@ export function App({ page }: { page: PageName }) {
             <Details />
             <Register />
             <Vhpa />
+            <Contact />
           </>
         ) : (
           <FestivalsPage />

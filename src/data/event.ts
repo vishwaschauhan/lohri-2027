@@ -44,3 +44,21 @@ export const PRICING = {
   regular: { adult: 25, child: 20 },
   childAgeLabel: 'Children 6–12',
 } as const
+
+/** "For More Information Contact" list, exactly as printed on the flyer. */
+export const CONTACTS: { name: string; phone: string }[] = [
+  { name: 'Leena Bhasin', phone: '8328605074' },
+  { name: 'Amanpreet Maan', phone: '8326220974' },
+  { name: 'Aniket', phone: '2815463574' },
+  { name: 'Achalesh Amar', phone: '7133578216' },
+  { name: 'Abha Grover', phone: '8322085617' },
+  { name: 'Nipa Joshi', phone: '2813002549' },
+  { name: 'Vishwas Singh Chauhan', phone: '4123045889' },
+  { name: 'Parag Deshpande', phone: '5019083171' },
+  { name: 'Jigar Trivedi', phone: '9196079116' },
+  { name: 'Sagar Dhamne', phone: '8323171763' },
+  { name: 'Shravanthi Thirunagari', phone: '4698355980' },
+  { name: 'Preetam Deshmukh', phone: '8326299566' },
+]
+
+export const formatPhone = (p: string) => `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}`

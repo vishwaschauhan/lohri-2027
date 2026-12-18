@@ -4,7 +4,7 @@ import { Divider } from '../art/Ornaments'
 
 export function Footer() {
   return (
-    <footer className="relative bg-charcoal pb-28 pt-20 text-ivory/80 lg:pb-14">
+    <footer className="relative border-t border-gold/20 bg-charcoal pb-28 pt-20 text-ivory/80 lg:pb-14">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="flex flex-col items-center text-center">
           <picture>
@@ -24,6 +24,7 @@ export function Footer() {
             <li><a className="hover:text-gold-soft" href={FESTIVALS}>Our Festivals</a></li>
             <li><a className="hover:text-gold-soft" href={LINKS.register} target="_blank" rel="noopener">Register</a></li>
             <li><a className="hover:text-gold-soft" href={LINKS.perform} target="_blank" rel="noopener">Perform</a></li>
+            <li><a className="hover:text-gold-soft" href={`${HOME}#contact`}>Contact</a></li>
           </ul>
           <p className="text-ivory/50">Presented by {EVENT.organizer}</p>
         </div>
