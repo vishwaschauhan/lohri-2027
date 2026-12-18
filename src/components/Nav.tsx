@@ -42,9 +42,14 @@ export function Nav({ page }: { page: Page }) {
       </a>
       <nav aria-label="Primary" className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href={HOME} className="flex items-center gap-3 text-ivory" aria-label="Lohri 2027 home">
-          <picture>
+          {/* On the home page the hero already shows the logo, so the bar's copy appears only after scrolling. */}
+          <picture
+            className={`block overflow-hidden transition-[width,opacity,margin] duration-500 ease-(--ease-lux) ${
+              onHome && !scrolled && !open ? '-mr-3 w-0 opacity-0' : 'w-10 opacity-100'
+            }`}
+          >
             <source srcSet={asset('images/vhpa-logo.webp')} type="image/webp" />
-            <img src={asset('images/vhpa-logo.png')} alt="" width="40" height="42" className="h-10 w-auto" />
+            <img src={asset('images/vhpa-logo.png')} alt="" width="40" height="42" className="h-10 w-10 max-w-none object-contain" />
           </picture>
           <span className="leading-tight">
             <span className="block font-serif text-xl font-semibold tracking-wide">Lohri 2027</span>
