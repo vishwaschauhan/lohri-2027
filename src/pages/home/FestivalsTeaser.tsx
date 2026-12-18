@@ -16,7 +16,7 @@ export function FestivalsTeaser() {
         </div>
       </div>
       <p className="reveal relative mx-auto mt-6 max-w-7xl px-6 font-serif text-lg italic text-gold-soft sm:px-8 sm:text-xl">
-        <span className="sm:hidden">Swipe to explore · tap to discoverSwipe through all ten, and tap any to discover its story&nbsp;→nbsp;→</span>
+        <span className="sm:hidden">Swipe to explore · tap to discover&nbsp;→</span>
         <span className="hidden sm:inline">Tap any tradition to discover its story&nbsp;→</span>
       </p>
       <ol
