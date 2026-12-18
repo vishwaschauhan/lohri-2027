@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ruby: #6D1028;
+  --color-ruby-deep: #3f0817;
+  --color-gold: #C99A42;
+  --color-gold-soft: #E3C27F;
+  --color-ivory: #F3E7D3;
+  --color-ivory-light: #FAF4EA;
+  --color-saffron: #E77132;
+  --color-saffron-deep: #A8461A;
+  --color-rani: #B32B72;
+  --color-teal: #116D70;
+  --color-charcoal: #171416;
+  --color-ink: #2a2326;
+
+  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: lining-nums;
+  }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-gold); color: var(--color-charcoal); }
+  [id] { scroll-margin-top: 88px; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.32em;
+  @media (width >= 40rem) { font-size: 0.75rem; }
+}
+@utility display {
+  font-family: var(--font-serif); font-weight: 500; line-height: 0.98; font-variant-numeric: lining-nums; letter-spacing: -0.01em;
+}
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px;
+  padding: 0.875rem 1.75rem; min-height: 3rem; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.025em; text-align: center;
+  transition: transform .3s var(--ease-lux), box-shadow .3s var(--ease-lux), background-color .3s, color .3s, border-color .3s;
+  &:hover { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { &:hover { transform: none; } }
+}
+@utility btn-gold {
+  @apply btn;
+  color: var(--color-charcoal);
+  background: linear-gradient(135deg, #e6c17a 0%, #c99a42 55%, #a97b2c 100%);
+  box-shadow: 0 10px 30px -10px rgba(201, 154, 66, 0.7), inset 0 1px 0 rgba(255,255,255,0.35);
+  &:hover { box-shadow: 0 16px 40px -12px rgba(231, 113, 50, 0.75), inset 0 1px 0 rgba(255,255,255,0.45); }
+}
+@utility btn-ghost-light {
+  @apply btn;
+  border: 1px solid rgb(243 231 211 / 0.4); color: var(--color-ivory);
+  &:hover { border-color: var(--color-gold); color: var(--color-gold-soft); }
+}
+@utility btn-ghost-dark {
+  @apply btn;
+  border: 1px solid rgb(109 16 40 / 0.35); color: var(--color-ruby);
+  &:hover { border-color: var(--color-ruby); background: var(--color-ruby); color: var(--color-ivory); }
+}
+@utility btn-ruby {
+  @apply btn;
+  background: var(--color-ruby); color: var(--color-ivory); box-shadow: 0 12px 30px -14px rgba(109,16,40,.8);
+  &:hover { background: var(--color-ruby-deep); }
+}
+@utility gold-rule {
+  height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+@utility text-gold-gradient {
+  background: linear-gradient(180deg, #f4dba3 0%, #d9ac56 45%, #a8772a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility grain {
+  &::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Reveal-on-scroll. Content is fully visible without JS; the hidden state only applies once JS adds .js */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-lux), transform 1.1s var(--ease-lux); transition-delay: var(--d, 0ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Hero entrance uses CSS animations so it plays without JS too */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flicker {
+  0%,100% { transform: scaleY(1) scaleX(1); } 25% { transform: scaleY(1.06) scaleX(.97); }
+  50% { transform: scaleY(.96) scaleX(1.02); } 75% { transform: scaleY(1.04) scaleX(.99); }
+}
+@keyframes glow { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes drift { 0%,100% { transform: translate(0,0) rotate(var(--r,0deg)); } 50% { transform: translate(6px,-10px) rotate(calc(var(--r,0deg) + 3deg)); } }
+.rise { animation: rise 1.2s var(--ease-lux) both; animation-delay: var(--d, 0ms); }
+.fade-in { animation: fadeIn 2s ease both; animation-delay: var(--d, 0ms); }
+.flame { transform-origin: 50% 100%; animation: flicker 1.8s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.glow { animation: glow 3s ease-in-out infinite; }
+.drift { animation: drift 9s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .rise, .fade-in { animation: none; }
+  .flame, .glow, .drift { animation: none; }
+}
