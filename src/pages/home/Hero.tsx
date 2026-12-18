@@ -47,7 +47,7 @@ export function Hero() {
         <path fill="#171416" d={FIELD} />
       </svg>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-6 pb-[230px] pt-20 text-center sm:pb-[270px] sm:pt-28">
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-6 pb-[170px] pt-20 text-center sm:pb-[270px] sm:pt-28">
         <picture className="rise" style={{ ['--d' as string]: '100ms' }}>
           <source srcSet={asset('images/vhpa-logo.webp')} type="image/webp" />
           <img

@@ -4,7 +4,7 @@ import { Divider } from '../art/Ornaments'
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-gold/20 bg-charcoal pb-28 pt-20 text-ivory/80 lg:pb-14">
+    <footer className="relative border-t border-gold/20 bg-charcoal pb-24 pt-12 text-ivory/80 sm:pt-16 lg:pb-12">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="flex flex-col items-center text-center">
           <picture>

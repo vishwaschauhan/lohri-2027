@@ -4,7 +4,7 @@ import { FestivalCard } from '../../components/FestivalCard'
 
 export function FestivalsTeaser() {
   return (
-    <section id="festivals" aria-labelledby="teaser-title" className="relative overflow-hidden bg-ruby py-20 text-ivory sm:py-28">
+    <section id="festivals" aria-labelledby="teaser-title" className="relative overflow-hidden bg-ruby py-16 text-ivory sm:py-24">
       <div className="pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"
         style={{ background: 'radial-gradient(60% 80% at 85% 20%, rgba(231,113,50,.45), transparent 60%), radial-gradient(50% 70% at 10% 90%, rgba(179,43,114,.45), transparent 60%)' }} />
       <div className="relative mx-auto max-w-7xl px-6 sm:px-8">
@@ -13,13 +13,10 @@ export function FestivalsTeaser() {
           <h2 id="teaser-title" className="display reveal mt-5 text-[clamp(2.3rem,5.5vw,4.5rem)]">
             Six traditions. <em className="text-gold-gradient">One spirit</em> of celebration.
           </h2>
-          <p className="reveal mt-5 text-lg text-ivory/80">
-            From the bonfires of Punjab to the kite-filled skies of Gujarat, discover how India welcomes the harvest.
-          </p>
         </div>
       </div>
       <ol
-        className="reveal relative mt-10 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-7xl sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-8 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden"
+        className="reveal relative mt-8 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-7xl sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-8 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden"
         aria-label="The six festivals"
       >
         {FESTIVALS.map((f, i) => (
