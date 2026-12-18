@@ -13,6 +13,16 @@ export type Festival = {
 // Copy approved in the project brief. Keep it concise, accurate and welcoming.
 export const FESTIVALS: Festival[] = [
   {
+    slug: 'lohri',
+    name: 'Lohri',
+    region: 'Punjab',
+    title: 'The Bonfire of the Harvest',
+    body: 'Lohri is Punjab’s joyful midwinter festival, celebrated on the eve of Makar Sankranti to welcome a good harvest and the return of longer days. Families gather around a bonfire, offering til, gur, rewri, peanuts and popcorn to the flames, and sing folk songs honoring Dulla Bhatti, the legendary hero of Punjabi folklore remembered for protecting the poor and helping young women marry with dignity. With dhol, bhangra and gidda, it is an especially warm celebration for families welcoming a newborn or a new marriage.',
+    accent: '#E77132',
+    bg: 'radial-gradient(90% 80% at 50% 100%,#c2401f 0%,#6D1028 50%,#2b0a14 100%)',
+    ink: 'light',
+  },
+  {
     slug: 'makar-sankranti',
     name: 'Makar Sankranti',
     region: 'Across India',

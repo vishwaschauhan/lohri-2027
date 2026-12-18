@@ -3,6 +3,45 @@ import type { JSX } from 'react'
 import { Bonfire, Kite } from './Bonfire'
 import { Mandala } from './Ornaments'
 
+export function LohriArt({ className = '' }: { className?: string }) {
+  const stalk = (x: number, flip: number, k: number) => (
+    <g key={k} transform={`translate(${x} 330) scale(${flip} 1)`}>
+      <path d="M0 0 C 4 -80, 10 -150, 6 -220" stroke="#C99A42" strokeWidth="2.4" fill="none" />
+      {Array.from({ length: 8 }, (_, j) => (
+        <g key={j} transform={`translate(${6 - j * 0.2} ${-150 - j * 9})`}>
+          <ellipse cx="-6" cy="0" rx="7" ry="3.2" transform="rotate(-35)" fill="#e3c27f" />
+          <ellipse cx="6" cy="0" rx="7" ry="3.2" transform="rotate(35)" fill="#d9ac56" />
+        </g>
+      ))}
+    </g>
+  )
+  return (
+    <div className={`relative aspect-square ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
+        {stalk(52, 1, 0)}
+        {stalk(78, 1, 1)}
+        {stalk(348, -1, 2)}
+        {stalk(322, -1, 3)}
+        {/* phulkari band */}
+        <g transform="translate(0 358)">
+          <rect width="400" height="26" fill="#6D1028" />
+          {Array.from({ length: 16 }, (_, i) => (
+            <g key={i} transform={`translate(${12 + i * 25} 13)`}>
+              <path d="M0-9L9 0 0 9-9 0z" fill={['#E77132', '#C99A42', '#B32B72'][i % 3]} />
+              <path d="M0-4L4 0 0 4-4 0z" fill="#171416" opacity=".35" />
+            </g>
+          ))}
+        </g>
+        {/* rewri, peanuts, popcorn */}
+        {[[118, 344], [140, 350], [262, 348], [284, 342], [300, 350]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="5" fill={i % 2 ? '#f3e2c0' : '#b9772f'} />
+        ))}
+      </svg>
+      <Bonfire className="relative mx-auto mt-[22%] w-[74%]" />
+    </div>
+  )
+}
+
 export function SunArt({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 400" className={className} aria-hidden="true">
@@ -185,6 +224,7 @@ export function BhogiArt({ className = '' }: { className?: string }) {
 }
 
 export const FESTIVAL_ART: Record<string, (p: { className?: string }) => JSX.Element> = {
+  lohri: LohriArt,
   'makar-sankranti': SunArt,
   pongal: PongalArt,
   'lal-loi': LalLoiArt,

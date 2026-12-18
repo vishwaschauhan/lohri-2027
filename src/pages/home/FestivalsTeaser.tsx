@@ -11,13 +11,13 @@ export function FestivalsTeaser() {
         <div className="max-w-2xl">
           <p className="eyebrow reveal text-gold-soft">Our Festivals</p>
           <h2 id="teaser-title" className="display reveal mt-5 text-[clamp(2.3rem,5.5vw,4.5rem)]">
-            Six traditions. <em className="text-gold-gradient">One spirit</em> of celebration.
+            Seven traditions. <em className="text-gold-gradient">One spirit</em> of celebration.
           </h2>
         </div>
       </div>
       <ol
-        className="reveal relative mt-8 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-7xl sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-8 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden"
-        aria-label="The six festivals"
+        className="reveal relative mt-8 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-7xl sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-8 lg:grid-cols-7 [&::-webkit-scrollbar]:hidden"
+        aria-label="The seven festivals"
       >
         {FESTIVALS.map((f, i) => (
           <li key={f.slug} className="w-[62vw] max-w-[240px] shrink-0 snap-start sm:w-auto sm:max-w-none">
@@ -25,7 +25,7 @@ export function FestivalsTeaser() {
           </li>
         ))}
       </ol>
-      <p className="relative mt-2 px-6 text-center text-xs tracking-wide text-ivory/60 sm:hidden" aria-hidden="true">Swipe to see all six →</p>
+      <p className="relative mt-2 px-6 text-center text-xs tracking-wide text-ivory/60 sm:hidden" aria-hidden="true">Swipe to see all seven →</p>
       <div className="reveal relative mx-auto mt-8 max-w-7xl px-6 sm:px-8">
         <a href={FESTIVALS_URL} className="btn-gold w-full sm:w-auto">Explore the festivals <span aria-hidden="true">→</span></a>
       </div>
