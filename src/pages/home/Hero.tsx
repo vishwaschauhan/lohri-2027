@@ -1,7 +1,7 @@
 import { Bonfire, Kite } from '../../art/Bonfire'
 import { Embers } from '../../art/Embers'
 import { Mandala } from '../../art/Ornaments'
-import { EVENT, MAPS_DIRECTIONS_URL, VENUE_ONE_LINE } from '../../data/event'
+import { EVENT, LINKS, MAPS_DIRECTIONS_URL, VENUE_ONE_LINE } from '../../data/event'
 import { asset } from '../../lib/paths'
 import { EarlyBirdBadge } from '../../components/EarlyBirdBadge'
 
@@ -46,7 +46,7 @@ export function Hero() {
         <path fill="#171416" d={FIELD} />
       </svg>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-6 pb-[250px] pt-24 text-center sm:pb-[300px] sm:pt-28">
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center px-6 pb-[230px] pt-24 text-center sm:pb-[270px] sm:pt-28">
         <picture className="rise" style={{ ['--d' as string]: '100ms' }}>
           <source srcSet={asset('images/vhpa-logo.webp')} type="image/webp" />
           <img
@@ -103,6 +103,20 @@ export function Hero() {
           <a href="#register" className="btn-gold w-full sm:w-auto">Reserve Your Place</a>
           <a href="#celebration" className="btn-ghost-light w-full sm:w-auto">Discover the Celebration</a>
         </div>
+        <a
+          href={LINKS.perform}
+          target="_blank"
+          rel="noopener"
+          className="rise group mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ivory/85 transition-colors hover:text-gold-soft sm:text-[0.95rem]"
+          style={{ ['--d' as string]: '1250ms' }}
+        >
+          <span className="whitespace-nowrap">Want to perform?</span>
+          <span className="whitespace-nowrap font-semibold text-gold-soft underline decoration-gold/50 underline-offset-4 group-hover:decoration-gold-soft">
+            Apply for cultural performances
+            <span aria-hidden="true" className="ml-1.5 inline-block no-underline transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+          </span>
+          <span className="sr-only">(opens application form in a new tab)</span>
+        </a>
       </div>
     </section>
   )
