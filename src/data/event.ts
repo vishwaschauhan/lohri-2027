@@ -45,7 +45,7 @@ export const PRICING = {
   childAgeLabel: 'Children 6–12',
 } as const
 
-/** "For More Information Contact" list from the flyer (Aniket's surname added at his request). */
+/** "For More Information Contact" list from the flyer (Aniket's surname added on request). */
 export const CONTACTS: { name: string; phone: string }[] = [
   { name: 'Leena Bhasin', phone: '8328605074' },
   { name: 'Amanpreet Maan', phone: '8326220974' },
