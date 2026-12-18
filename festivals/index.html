@@ -4,6 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>document.documentElement.classList.add('js')</script>
+    <!-- Google Analytics (Firebase project lohri-2027) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5Z5PSZ9C8L"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5Z5PSZ9C8L');
+      // Count clicks on the two flyer links (registration and performance signup)
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var name = h.indexOf('tDAeecuC') > -1 ? 'register_click' : h.indexOf('PUb5IKTa') > -1 ? 'perform_click' : null;
+        if (name) gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, transport_type: 'beacon' });
+      }, true);
+    </script>
     <title>Ten Traditions, One Spirit · The Harvest Festivals of Lohri 2027</title>
     <meta name="description" content="Lohri, Lal Loi, Makar Sankranti, Khichdi & Dahi Chura, Poush Sankranti, Bhugali Bihu, Uttarayan, Sankranthi, Bhogi and Pongal: discover how communities across India welcome the harvest season, and join VHPA for Lohri 2027 on January 16." />
     <meta name="theme-color" content="#171416" />

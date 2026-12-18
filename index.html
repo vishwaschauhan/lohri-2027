@@ -4,7 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>document.documentElement.classList.add('js')</script>
-    <title>Lohri 2027 · Vishwa Hindu Parishad America · Sat, Jan 16, 2027</title>
+    <!-- Google Analytics (Firebase project lohri-2027) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5Z5PSZ9C8L"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5Z5PSZ9C8L');
+      // Count clicks on the two flyer links (registration and performance signup)
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var name = h.indexOf('tDAeecuC') > -1 ? 'register_click' : h.indexOf('PUb5IKTa') > -1 ? 'perform_click' : null;
+        if (name) gtag('event', name, { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname, transport_type: 'beacon' });
+      }, true);
+    </script>
+    <title>Lohri 2027 · Sat, Jan 16 · Early bird till Dec 25 · VHPA</title>
     <meta name="description" content="Join Vishwa Hindu Parishad America for Lohri 2027: an evening of music, dance, food and togetherness celebrating India's harvest festivals. Saturday, January 16, 2027, 5 PM onwards, Iowa Colony, Texas." />
     <meta name="theme-color" content="#171416" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
@@ -12,14 +28,15 @@
     <link rel="apple-touch-icon" href="%BASE_URL%images/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lohri 2027 · VHPA" />
-    <meta property="og:title" content="Lohri 2027 · One Fire. Many Traditions. One Unforgettable Evening." />
-    <meta property="og:description" content="Saturday, January 16, 2027 · 5 PM onwards · Iowa Colony, Texas. Music, dance, food and togetherness, presented by Vishwa Hindu Parishad America." />
+    <meta property="og:title" content="Lohri 2027 · Early bird $20 till Dec 25 · One Fire. Many Traditions." />
+    <meta property="og:description" content="Sat, Jan 16, 2027 · 5 PM onwards · Iowa Colony, TX. Early-bird tickets: $20 adults, $15 kids (6–12) through Dec 25. Music, dance, food and togetherness, presented by VHPA." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/images/og-lohri-2027.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Lohri 2027: a glowing bonfire under an evening sky, presented by Vishwa Hindu Parishad America" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lohri 2027 · Early bird $20 till Dec 25 · One Fire. Many Traditions." />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
