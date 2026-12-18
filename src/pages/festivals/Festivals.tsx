@@ -14,7 +14,7 @@ function Intro() {
       <Mandala className="pointer-events-none absolute -right-40 top-10 -z-10 w-[640px] text-gold opacity-15" petals={20} />
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <p className="eyebrow rise text-gold-soft">About the festivals</p>
-        <h1 id="fest-title" className="display rise mt-6 max-w-5xl text-[clamp(3rem,9vw,7.5rem)]" style={{ ['--d' as string]: '150ms' }}>
+        <h1 id="fest-title" className="display rise mt-6 max-w-4xl text-[clamp(2.5rem,5.6vw,4.75rem)]" style={{ ['--d' as string]: '150ms' }}>
           Six Traditions.
           <span className="block italic text-gold-gradient">One Spirit of Celebration.</span>
         </h1>
