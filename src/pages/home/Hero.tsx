@@ -4,6 +4,7 @@ import { Mandala } from '../../art/Ornaments'
 import { EVENT, LINKS, MAPS_DIRECTIONS_URL, VENUE_ONE_LINE } from '../../data/event'
 import { asset, FESTIVALS } from '../../lib/paths'
 import { EarlyBirdBadge } from '../../components/EarlyBirdBadge'
+import { FESTIVALS as HARVEST } from '../../data/festivals'
 
 const STARS = Array.from({ length: 60 }, (_, i) => {
   // deterministic pseudo-random so server and client markup match
@@ -76,6 +77,20 @@ export function Hero() {
         <p className="rise mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ivory/85 sm:mt-5 sm:text-lg" style={{ ['--d' as string]: '850ms' }}>
           An enchanting evening of music, dance, food, and togetherness. Come celebrate the spirit of India's harvest festivals with our community.
         </p>
+        <nav aria-label="Harvest festivals" className="rise mt-4 max-w-2xl" style={{ ['--d' as string]: '920ms' }}>
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-x-5 text-[0.85rem] sm:text-[0.95rem]">
+            {HARVEST.map((f) => (
+              <li key={f.slug} className="flex items-center">
+                <a
+                  href={`${FESTIVALS}#${f.slug}`}
+                  className="whitespace-nowrap font-serif text-[1.05rem] italic text-gold-soft underline decoration-gold/35 underline-offset-4 transition-colors hover:text-ivory hover:decoration-gold sm:text-[1.2rem]"
+                >
+                  {f.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p
           className="rise mt-5 flex flex-col items-center justify-center gap-x-3 gap-y-1 sm:flex-row text-sm font-medium tracking-[0.14em] text-ivory sm:text-base"
           style={{ ['--d' as string]: '1000ms' }}
