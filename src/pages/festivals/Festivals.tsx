@@ -22,7 +22,10 @@ function Intro() {
         <p className="rise mt-8 max-w-2xl text-lg leading-relaxed text-ivory/80 sm:text-xl" style={{ ['--d' as string]: '300ms' }}>
           From the bonfires of Punjab to the kite-filled skies of Gujarat, discover how communities across India welcome the harvest season.
         </p>
-        <nav aria-label="Festivals on this page" className="rise mt-14" style={{ ['--d' as string]: '450ms' }}>
+        <p className="rise mt-10 font-serif text-lg italic text-gold-soft sm:text-xl" style={{ ['--d' as string]: '420ms' }}>
+          Tap any tradition to discover its story&nbsp;↓
+        </p>
+        <nav aria-label="Festivals on this page" className="rise mt-4" style={{ ['--d' as string]: '450ms' }}>
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-5">
             {FESTIVALS.map((f, i) => (
               <li key={f.slug}>

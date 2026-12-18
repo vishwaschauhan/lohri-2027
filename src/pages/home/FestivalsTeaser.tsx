@@ -15,8 +15,12 @@ export function FestivalsTeaser() {
           </h2>
         </div>
       </div>
+      <p className="reveal relative mx-auto mt-6 max-w-7xl px-6 font-serif text-lg italic text-gold-soft sm:px-8 sm:text-xl">
+        <span className="sm:hidden">Swipe to explore · tap to discoverSwipe through all ten, and tap any to discover its story&nbsp;→nbsp;→</span>
+        <span className="hidden sm:inline">Tap any tradition to discover its story&nbsp;→</span>
+      </p>
       <ol
-        className="reveal relative mt-8 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-7xl sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="reveal relative mt-4 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:mx-auto sm:grid sm:max-w-7xl sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-8 [&::-webkit-scrollbar]:hidden"
         aria-label="The ten festivals"
       >
         {FESTIVALS.map((f, i) => (
@@ -25,7 +29,6 @@ export function FestivalsTeaser() {
           </li>
         ))}
       </ol>
-      <p className="relative mt-2 px-6 text-center text-xs tracking-wide text-ivory/60 sm:hidden" aria-hidden="true">Swipe to see all ten →</p>
       <div className="reveal relative mx-auto mt-8 max-w-7xl px-6 sm:px-8">
         <a href={FESTIVALS_URL} className="btn-gold w-full sm:w-auto">Explore the festivals <span aria-hidden="true">→</span></a>
       </div>
