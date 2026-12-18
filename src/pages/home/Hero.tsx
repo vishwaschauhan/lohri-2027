@@ -3,6 +3,7 @@ import { Embers } from '../../art/Embers'
 import { Mandala } from '../../art/Ornaments'
 import { EVENT, MAPS_DIRECTIONS_URL, VENUE_ONE_LINE } from '../../data/event'
 import { asset } from '../../lib/paths'
+import { EarlyBirdBadge } from '../../components/EarlyBirdBadge'
 
 const STARS = Array.from({ length: 60 }, (_, i) => {
   // deterministic pseudo-random so server and client markup match
@@ -97,7 +98,8 @@ export function Hero() {
           <span>{VENUE_ONE_LINE}</span>
           <span className="sr-only">(opens directions in Google Maps)</span>
         </a>
-        <div className="rise mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={{ ['--d' as string]: '1150ms' }}>
+        <EarlyBirdBadge className="fade-in mt-7" />
+        <div className="rise mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={{ ['--d' as string]: '1150ms' }}>
           <a href="#register" className="btn-gold w-full sm:w-auto">Reserve Your Place</a>
           <a href="#celebration" className="btn-ghost-light w-full sm:w-auto">Discover the Celebration</a>
         </div>
