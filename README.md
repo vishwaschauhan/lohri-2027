@@ -40,15 +40,21 @@ Only facts printed on the flyer are used; no end time, menu, parking or schedule
 3. The workflow in `.github/workflows/deploy.yml` builds with the right base path and publishes to
    `https://<owner>.github.io/<repo>/`.
 
-## Deploy: Firebase Hosting
+## Deploy: Firebase Hosting (main site: https://lohri-2027.web.app)
+
+Every push to `main` deploys automatically via `.github/workflows/deploy-firebase.yml` once the
+`FIREBASE_SERVICE_ACCOUNT` repository secret is set:
+
+1. Firebase console → Project settings → Service accounts → **Generate new private key**.
+2. GitHub repo → Settings → Secrets and variables → Actions → **New repository secret**,
+   name `FIREBASE_SERVICE_ACCOUNT`, value = the whole JSON file.
+
+If the Firebase project ID is not `lohri-2027`, add a repository **variable** `FIREBASE_PROJECT` with the real ID.
+
+Manual deploy from a laptop:
 
 ```bash
-npm install -g firebase-tools
-firebase login
-firebase use --add            # pick your Firebase project
-VITE_SITE_URL=https://your-domain.example npm run build
-firebase deploy --only hosting
+npx firebase-tools login
+VITE_SITE_URL=https://lohri-2027.web.app npm run build
+npx firebase-tools deploy --only hosting
 ```
-
-`BASE_PATH` defaults to `/`, which is what Firebase needs. Set `VITE_SITE_URL` to the final public URL so
-social previews and structured data point to the right place (default lives in `.env`).
