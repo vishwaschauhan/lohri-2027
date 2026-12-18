@@ -16,14 +16,14 @@ function Intro() {
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <p className="eyebrow rise text-gold-soft">About the festivals</p>
         <h1 id="fest-title" className="display rise mt-6 max-w-4xl text-[clamp(2.5rem,5.6vw,4.75rem)]" style={{ ['--d' as string]: '150ms' }}>
-          Ten Traditions.
+          Seven Traditions.
           <span className="block italic text-gold-gradient">One Spirit of Celebration.</span>
         </h1>
         <p className="rise mt-8 max-w-2xl text-lg leading-relaxed text-ivory/80 sm:text-xl" style={{ ['--d' as string]: '300ms' }}>
           From the bonfires of Punjab to the kite-filled skies of Gujarat, discover how communities across India welcome the harvest season.
         </p>
         <nav aria-label="Festivals on this page" className="rise mt-14" style={{ ['--d' as string]: '450ms' }}>
-          <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-5">
+          <ol className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-7">
             {FESTIVALS.map((f, i) => (
               <li key={f.slug}>
                 <FestivalCard f={f} i={i} href={`#${f.slug}`} />
