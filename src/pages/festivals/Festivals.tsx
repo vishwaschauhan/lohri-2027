@@ -22,16 +22,29 @@ function Intro() {
           From the bonfires of Punjab to the kite-filled skies of Gujarat, discover how communities across India welcome the harvest season.
         </p>
         <nav aria-label="Festivals on this page" className="rise mt-14" style={{ ['--d' as string]: '450ms' }}>
-          <ol className="flex snap-x gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
-            {FESTIVALS.map((f, i) => (
-              <li key={f.slug} className="snap-start">
-                <a href={`#${f.slug}`} className="group flex items-center gap-3 whitespace-nowrap rounded-full border border-ivory/20 py-2.5 pl-3 pr-5 text-sm transition-colors hover:border-gold hover:bg-ivory/5">
-                  <span className="grid h-7 w-7 place-items-center rounded-full text-xs font-semibold text-charcoal" style={{ background: f.accent }}>{i + 1}</span>
-                  <span>{f.name}</span>
-                  <span className="hidden text-ivory/50 md:inline">· {f.region}</span>
-                </a>
-              </li>
-            ))}
+          <ol className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-6">
+            {FESTIVALS.map((f, i) => {
+              const Art = FESTIVAL_ART[f.slug]
+              const light = f.ink === 'light'
+              return (
+                <li key={f.slug}>
+                  <a
+                    href={`#${f.slug}`}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[20px] ring-1 ring-ivory/15 transition-[transform,box-shadow] duration-500 ease-(--ease-lux) hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,.7)] hover:ring-gold/60"
+                    style={{ background: f.bg }}
+                  >
+                    <div className="relative grid aspect-square place-items-center overflow-hidden p-3">
+                      <Art className="w-[88%] transition-transform duration-700 ease-(--ease-lux) group-hover:scale-105" />
+                    </div>
+                    <div className={`relative mt-auto px-4 pb-4 ${light ? 'text-ivory' : 'text-charcoal'}`}>
+                      <span className={`text-[0.65rem] font-semibold tracking-[0.25em] ${light ? 'text-ivory/70' : 'text-ink/65'}`}>0{i + 1}</span>
+                      <span className="mt-1 block font-serif text-xl leading-tight sm:text-2xl">{f.name}</span>
+                      <span className={`mt-0.5 block text-xs sm:text-sm ${light ? 'text-ivory/75' : 'text-ink/70'}`}>{f.region}</span>
+                    </div>
+                  </a>
+                </li>
+              )
+            })}
           </ol>
         </nav>
       </div>
