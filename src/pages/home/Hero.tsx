@@ -78,12 +78,12 @@ export function Hero() {
           An enchanting evening of music, dance, food, and togetherness. Come celebrate the spirit of India's harvest festivals with our community.
         </p>
         <nav aria-label="Harvest festivals" className="rise mt-4 max-w-2xl" style={{ ['--d' as string]: '920ms' }}>
-          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-x-5 text-[0.85rem] sm:text-[0.95rem]">
+          <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-5 sm:gap-y-1.5 text-[0.85rem] sm:text-[0.95rem]">
             {HARVEST.map((f) => (
               <li key={f.slug} className="flex items-center">
                 <a
                   href={`${FESTIVALS}#${f.slug}`}
-                  className="whitespace-nowrap font-serif text-[1.05rem] italic text-gold-soft underline decoration-gold/35 underline-offset-4 transition-colors hover:text-ivory hover:decoration-gold sm:text-[1.2rem]"
+                  className="whitespace-nowrap font-serif text-[0.98rem] italic text-gold-soft underline decoration-gold/35 underline-offset-4 transition-colors hover:text-ivory hover:decoration-gold sm:text-[1.2rem]"
                 >
                   {f.name}
                 </a>

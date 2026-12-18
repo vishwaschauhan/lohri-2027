@@ -42,6 +42,96 @@ export function LohriArt({ className = '' }: { className?: string }) {
   )
 }
 
+export function SankranthiArt({ className = '' }: { className?: string }) {
+  // Muggulu: dot grid with looping lines, plus kites
+  const dots: [number, number][] = []
+  for (let r = -3; r <= 3; r++) for (let c = -3; c <= 3; c++) if (Math.abs(r) + Math.abs(c) <= 4) dots.push([200 + c * 30, 236 + r * 30])
+  return (
+    <div className={`relative aspect-square ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
+        <g fill="none" stroke="#F3E7D3" strokeWidth="2" strokeLinecap="round" opacity=".9">
+          {dots.map(([x, y], i) => (
+            <path key={i} d={`M${x} ${y - 13} Q ${x + 13} ${y - 13} ${x + 13} ${y} Q ${x + 13} ${y + 13} ${x} ${y + 13} Q ${x - 13} ${y + 13} ${x - 13} ${y} Q ${x - 13} ${y - 13} ${x} ${y - 13}`} transform={`rotate(45 ${x} ${y})`} />
+          ))}
+        </g>
+        <g fill="#F3E7D3">{dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.6" />)}</g>
+        <circle cx="200" cy="236" r="9" fill="#E77132" />
+        {[[200, 116], [80, 236], [320, 236], [200, 356]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="6" fill={['#C99A42', '#B32B72', '#C99A42', '#B32B72'][i]} />
+        ))}
+      </svg>
+      <Kite className="drift absolute left-[8%] top-[2%] w-[16%]" color="#C99A42" accent="#B32B72" style={{ ['--r' as string]: '-10deg' }} />
+      <Kite className="drift absolute right-[8%] top-[6%] w-[13%]" color="#F3E7D3" accent="#E77132" style={{ ['--r' as string]: '12deg', ['--d' as string]: '-2s' }} />
+    </div>
+  )
+}
+
+export function KhichdiArt({ className = '' }: { className?: string }) {
+  return (
+    <div className={`relative aspect-square ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
+        {/* steam */}
+        <g fill="none" stroke="#b9772f" strokeWidth="3" strokeLinecap="round" opacity=".45" transform="translate(-36 0)">
+          <path className="drift" d="M170 150 c-14 -20 14 -30 0 -50 s14 -30 0 -50" />
+          <path className="drift" style={{ ['--d' as string]: '-2s' }} d="M205 140 c-14 -20 14 -30 0 -50 s14 -30 0 -50" />
+          <path className="drift" style={{ ['--d' as string]: '-4s' }} d="M240 150 c-14 -20 14 -30 0 -50 s14 -30 0 -50" />
+        </g>
+        {/* bowl */}
+        <ellipse cx="200" cy="314" rx="160" ry="16" fill="#6D1028" opacity=".15" />
+        <g transform="translate(-36 0)"><path d="M95 200 h220 c0 70 -50 110 -110 110 s-110 -40 -110 -110z" fill="#9c3a1d" />
+        <path d="M100 222 c40 14 170 14 210 0" stroke="#C99A42" strokeWidth="5" fill="none" />
+        <ellipse cx="205" cy="200" rx="110" ry="22" fill="#e9b44c" />
+        {Array.from({ length: 40 }, (_, i) => {
+          const a = i * 2.39, r = 8 + (i % 10) * 9
+          return <ellipse key={i} cx={205 + Math.cos(a) * r} cy={200 + Math.sin(a) * r * 0.18} rx="3.2" ry="1.6" fill={i % 3 ? '#f6dc8a' : '#c98a2a'} />
+        })}
+        <path d="M160 196 l8 -4 M236 202 l7 3" stroke="#3e7a3a" strokeWidth="3" strokeLinecap="round" /></g>
+        {/* dahi chura bowl */}
+        <path d="M268 262 h96 c0 34 -22 52 -48 52 s-48 -18 -48 -52z" fill="#faf4ea" stroke="#b98c45" strokeWidth="1.5" />
+        <ellipse cx="316" cy="262" rx="48" ry="10" fill="#fffdf7" />
+        {Array.from({ length: 14 }, (_, i) => <ellipse key={i} cx={282 + (i % 7) * 10} cy={259 + Math.floor(i / 7) * 5} rx="3.4" ry="1.4" fill="#e6cf9a" />)}
+        <path d="M300 258 c6 -3 12 -3 18 0" stroke="#9c5a1d" strokeWidth="3" fill="none" strokeLinecap="round" />
+        {/* til laddoos */}
+        {[[60, 312], [90, 326]].map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r="17" fill="#b9772f" />
+            {Array.from({ length: 9 }, (_, j) => <ellipse key={j} cx={x + Math.cos(j * 2.3) * 9} cy={y + Math.sin(j * 1.9) * 9} rx="1.6" ry="1" fill="#f6e2b8" />)}
+          </g>
+        ))}
+      </svg>
+      <Kite className="drift absolute right-[10%] top-[4%] w-[14%]" color="#B32B72" accent="#E77132" style={{ ['--r' as string]: '10deg' }} />
+    </div>
+  )
+}
+
+export function PoushArt({ className = '' }: { className?: string }) {
+  return (
+    <div className={`relative aspect-square ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
+        {/* alpana swirls */}
+        <g fill="none" stroke="#faf4ea" strokeWidth="2.4" strokeLinecap="round" opacity=".9">
+          <circle cx="200" cy="200" r="150" strokeDasharray="1 9" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} transform={`rotate(${i * 30} 200 200)`} d="M200 62 c22 10 22 34 0 42 c-22 -8 -22 -32 0 -42z M200 104 c-10 8 -10 18 0 24" />
+          ))}
+          <circle cx="200" cy="200" r="120" />
+        </g>
+        {/* plate */}
+        <ellipse cx="200" cy="214" rx="96" ry="30" fill="#faf4ea" />
+        <ellipse cx="200" cy="210" rx="84" ry="24" fill="#f0dfc2" />
+        {/* pithe (crescent dumplings) */}
+        {[[160, 204, -15], [200, 196, 0], [240, 204, 15], [180, 218, -5], [222, 218, 8]].map(([x, y, r], i) => (
+          <path key={i} transform={`rotate(${r} ${x} ${y})`} d={`M${x - 22} ${y} q22 -22 44 0 q-22 10 -44 0z`} fill="#f7ead0" stroke="#b98c45" strokeWidth="1.4" />
+        ))}
+        {/* nolen gur pot */}
+        <path d="M300 250 c-24 0 -30 40 0 52 c30 -12 24 -52 0 -52z" fill="#7a3418" />
+        <rect x="288" y="242" width="24" height="10" rx="3" fill="#5a2410" />
+        <path d="M300 240 c4 -8 10 -10 14 -10" stroke="#C99A42" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+    </div>
+  )
+}
+
 export function SunArt({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 400" className={className} aria-hidden="true">
@@ -225,6 +315,9 @@ export function BhogiArt({ className = '' }: { className?: string }) {
 
 export const FESTIVAL_ART: Record<string, (p: { className?: string }) => JSX.Element> = {
   lohri: LohriArt,
+  sankranthi: SankranthiArt,
+  khichdi: KhichdiArt,
+  'poush-sankranti': PoushArt,
   'makar-sankranti': SunArt,
   pongal: PongalArt,
   'lal-loi': LalLoiArt,
